@@ -164,4 +164,4 @@ public static void Padding_Writer(BinaryWriter bw, long bw_pos)
         }
 ```
 
-## TXT2セクション
+## ATR1セクション
