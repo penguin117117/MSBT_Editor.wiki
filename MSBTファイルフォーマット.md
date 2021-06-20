@@ -139,7 +139,7 @@ num_slotsにはエントリーサイズを入れます。<br>
 </tr>
 <tr>
 <td>上記テキスト数</td>
-<td>ラベルテキスト(文字)</td>
+<td>ラベルテキスト(このテキストはハッシュ値を元に並べ替えされます)</td>
 </tr>
 <tr>
 <td>0x04</td>
@@ -147,3 +147,21 @@ num_slotsにはエントリーサイズを入れます。<br>
 </tr>
 </tbody>
 </table>
+
+#### パディング
+パディングは下記の式で求めてます
+
+``` C#
+public static void Padding_Writer(BinaryWriter bw, long bw_pos)
+        {
+            int i = 0;
+            byte[] pad = StringToBytes("ABABABABABABABABABABABABABABABAB");
+            for (long k = bw_pos; (k % 16f) != 0; k++)
+            {
+                bw.Write(pad[i]);
+                i++;
+            }
+        }
+```
+
+## TXT2セクション
