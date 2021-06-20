@@ -80,10 +80,20 @@ MSBTヘッダーは0x20バイトで構成されています。<br>
 
 #### ラベルインデックス？とラベルオフセット値
 この項目では、エントリーサイズ×8byte 分のデータが書き込まれます。<br>
-書き込む数はハッシュ値を元に計算されます。<br>
+書き込む数(同じラベルの値を複数書き込む)はハッシュ値を元に計算されます。<br>
 ハッシュ値の導出は下記のGithubの計算方法を使用。<br>
 [ハッシュ値の計算式の参照元](https://github.com/IcySon55/3DLandMSBTeditor)<br>
 ファイルを書き込む際にハッシュ値が必要になります。<br>
+``` csharp
+public static uint MSBT_Hash(string label, int num_slots) {
+            uint hash = 0;
+            foreach (char c in label) {
+                hash *= 0x492;
+                hash += c;
+            }
+            return (hash & 0xFFFFFFFF) % (uint)num_slots;
+        }
+```
 <table>
 <thead>
 <tr>
