@@ -47,7 +47,8 @@ MSBTヘッダーは0x20バイトで構成されています。<br>
 </table>
 
 ## LBL1セクション
-この項目では主にラベルの制御をしています<br>
+このセクションでは主にラベルの制御をしています<br>
+#### LBL1ヘッダー情報
 <table>
 <thead>
 <tr>
@@ -73,7 +74,7 @@ MSBTヘッダーは0x20バイトで構成されています。<br>
 </tr>
 <tr>
 <td>0x04</td>
-<td>エントリーサイズ</td>
+<td>エントリーサイズ0x00000065または0x00000066</td>
 </tr>
 </tbody>
 </table>
@@ -108,7 +109,7 @@ public static uint MSBT_Hash(string label, int num_slots) {
 </tr>
 <tr>
 <td>0x04</td>
-<td>ラベルオフセット</td>
+<td>LBL1オフセットからラベルまでの距離</td>
 </tr>
 </tbody>
 </table>
