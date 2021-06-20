@@ -80,21 +80,6 @@ MSBTヘッダーは0x20バイトで構成されています。<br>
 </table>
 
 #### ラベルインデックス？とラベルオフセット値
-この項目では、エントリーサイズ×8byte 分のデータが書き込まれます。<br>
-書き込む数(同じラベルの値を複数書き込む)はハッシュ値を元に計算されます。<br>
-ハッシュ値の導出は下記のGithubの計算方法を使用。<br>
-[ハッシュ値の計算式の参照元](https://github.com/IcySon55/3DLandMSBTeditor)<br>
-ファイルを書き込む際にハッシュ値が必要になります。<br>
-``` csharp
-public static uint MSBT_Hash(string label, int num_slots) {
-            uint hash = 0;
-            foreach (char c in label) {
-                hash *= 0x492;
-                hash += c;
-            }
-            return (hash & 0xFFFFFFFF) % (uint)num_slots;
-        }
-```
 <table>
 <thead>
 <tr>
@@ -110,6 +95,55 @@ public static uint MSBT_Hash(string label, int num_slots) {
 <tr>
 <td>0x04</td>
 <td>LBL1オフセットからラベルまでの距離</td>
+</tr>
+</tbody>
+</table>
+この項目では、エントリーサイズ×8byte 分のデータが書き込まれます。<br>
+書き込む数(同じラベルの値を複数書き込む)はハッシュ値を元に計算されます。<br>
+ハッシュ値の導出は下記のGithubの計算方法を使用。<br>
+
+[ハッシュ値の計算式の参照元](https://github.com/IcySon55/3DLandMSBTeditor)<br>
+ファイルを書き込む際にハッシュ値が必要になります。<br>
+
+``` csharp
+public static uint MSBT_Hash(string label, int num_slots) {
+            uint hash = 0;
+            foreach (char c in label) {
+                hash *= 0x492;
+                hash += c;
+            }
+            return (hash & 0xFFFFFFFF) % (uint)num_slots;
+        }
+```
+
+labelには後述する項目のラベルテキストを入れます。<br>
+num_slotsにはエントリーサイズを入れます。<br>
+これによりハッシュ値を導出することが出来るので。<br>
+全てのラベルテキストのハッシュ値を求めて<br>
+昇順に並べ替えます。その後その値を用いて<br>
+最初の値は((ハッシュ値+1個分)×8)のデータを書き込みます。<br>
+二個目以降の値は((現在のハッシュ値-ひとつ前のハッシュ値)×8)となります。<br>
+
+#### ラベルテキストとリストインデックス
+<table>
+<thead>
+<tr>
+<th>バイト数</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x01</td>
+<td>テキスト数</td>
+</tr>
+<tr>
+<td>上記テキスト数</td>
+<td>ラベルテキスト(文字)</td>
+</tr>
+<tr>
+<td>0x04</td>
+<td>リストインデックス</td>
 </tr>
 </tbody>
 </table>
