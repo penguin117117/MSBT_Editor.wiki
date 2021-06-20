@@ -17,7 +17,7 @@ MSBTヘッダーは0x20バイトで構成されています。<br>
 </tr>
 <tr>
 <td>0x02</td>
-<td>0xFEFF固定ここでTXT2セクションの文字エンコーディング方式が決まる？</td>
+<td>0xFEFF固定「ここでTXT2セクションの文字エンコーディング方式が決まる？」</td>
 </tr>
 <tr>
 <td>0x02</td>
@@ -47,3 +47,58 @@ MSBTヘッダーは0x20バイトで構成されています。<br>
 </table>
 
 ## LBL1セクション
+この項目では主にラベルの制御をしています<br>
+<table>
+<thead>
+<tr>
+<th>バイト数</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x04</td>
+<td>LBL1</td>
+</tr>
+<tr>
+<td>0x04</td>
+<td>セクションサイズ(LBL1オフセットからパディングの間のバイト数)</td>
+</tr>
+<tr>
+<td>0x08</td>
+<td>すべて0固定(Int32×2)</td>
+</tr>
+<tr>
+<td colspan="2">LBL1オフセット「0x30」(現在地)</td>
+</tr>
+<tr>
+<td>0x04</td>
+<td>エントリーサイズ</td>
+</tr>
+</tbody>
+</table>
+
+#### ラベルインデックス？とラベルオフセット値
+この項目では、エントリーサイズ×8byte 分のデータが書き込まれます。<br>
+書き込む数はハッシュ値を元に計算されます。<br>
+ハッシュ値の導出は下記のGithubの計算方法を使用。<br>
+[ハッシュ値の計算式の参照元](https://github.com/IcySon55/3DLandMSBTeditor)<br>
+ファイルを書き込む際にハッシュ値が必要になります。<br>
+<table>
+<thead>
+<tr>
+<th>バイト数</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x04</td>
+<td>ラベルインデックス？</td>
+</tr>
+<tr>
+<td>0x04</td>
+<td>ラベルオフセット</td>
+</tr>
+</tbody>
+</table>
