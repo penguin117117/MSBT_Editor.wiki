@@ -171,13 +171,15 @@ public static void Padding_Writer(BinaryWriter bw, long bw_pos)
         }
 ```
 
+<br>
+
 ## ATR1セクション
 このセクションは下記の三項目で構成されています。
 1. ATR1ヘッダー
 2. 各エントリーに対する属性データの一覧
 3. 特殊な文字列情報の保持
 
-#### ATR1ヘッダー
+### ATR1ヘッダー
 ATR1のヘッダー情報は下記の様に構成されています。
 <table>
 <thead>
@@ -209,7 +211,57 @@ ATR1のヘッダー情報は下記の様に構成されています。
 </tr>
 <tr>
 <td>0x04</td>
-<td>各エントリーののサイズ(byte)</td>
+<td>各エントリーのサイズ(byte)</td>
+</tr>
+</tbody>
+</table>
+
+<br>
+
+### 各エントリーに対する属性データの一覧
+
+各エントリーに対する属性データの一覧は下記の様に構成されています。<br>
+※これらはエントリーの数だけ取得されます。
+
+<table>
+<thead>
+<tr>
+<th>バイト数</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x01</td>
+<td>サウンドID</td>
+</tr>
+<tr>
+<td>0x01</td>
+<td>シンプルカメラタイプ</td>
+</tr>
+<tr>
+<td>0x01</td>
+<td>ダイアログタイプ</td>
+</tr>
+<tr>
+<td>0x01</td>
+<td>ウィンドウタイプ</td>
+</tr>
+<tr>
+<td>0x02</td>
+<td>イベントカメラID</td>
+</tr>
+<tr>
+<td>0x01</td>
+<td>メッセージエリアID</td>
+</tr>
+<tr>
+<td>0x01</td>
+<td>不明(星船マリオのパマタリアンでのみ使用される)</td>
+</tr>
+<tr>
+<td>0x04</td>
+<td>特殊テキストへのオフセット値</td>
 </tr>
 </tbody>
 </table>
