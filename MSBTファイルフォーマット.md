@@ -172,3 +172,44 @@ public static void Padding_Writer(BinaryWriter bw, long bw_pos)
 ```
 
 ## ATR1セクション
+このセクションは下記の三項目で構成されています。
+1. ATR1ヘッダー
+2. 各エントリーに対する属性データの一覧
+3. 特殊な文字列情報の保持
+
+#### ATR1ヘッダー
+ATR1のヘッダー情報は下記の様に構成されています。
+<table>
+<thead>
+<tr>
+<th>バイト数</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x04</td>
+<td>ATR1(ASCII)</td>
+</tr>
+<tr>
+<td>0x04</td>
+<td>このセクションのサイズ(byte)</td>
+</tr>
+<tr>
+<td>0x04</td>
+<td>不明1</td>
+</tr>
+<tr>
+<td>0x04</td>
+<td>不明2</td>
+</tr>
+<tr>
+<td>0x04</td>
+<td>エントリーの数</td>
+</tr>
+<tr>
+<td>0x04</td>
+<td>各エントリーののサイズ(byte)</td>
+</tr>
+</tbody>
+</table>
